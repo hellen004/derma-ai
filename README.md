@@ -56,3 +56,31 @@ Runs at `http://localhost:5173`.
 See `backend/.env.example` and `frontend/.env.example`. Backend `.env` holds every
 secret (DB credentials, Firebase service account, OpenRouter key) and is never sent
 to the browser. Frontend `.env` holds only public Firebase client config.
+
+## Deploying to Render
+
+`render.yaml` defines both services as a Blueprint — push this repo to GitHub,
+then in Render: **New → Blueprint**, point it at the repo, and it creates:
+
+- `derma-ai-backend` — a Node Web Service (`rootDir: backend`), health-checked
+  at `/health`.
+- `derma-ai-frontend` — a Static Site (`rootDir: frontend`), built with Vite,
+  with an SPA rewrite so client-side routes don't 404 on refresh.
+
+Render will prompt for every secret marked `sync: false` in `render.yaml`
+(Mongo URI, Firebase service account, OpenRouter key, Firebase client config)
+— paste `FIREBASE_PRIVATE_KEY` with its `\n` sequences literal, same as local
+`.env`.
+
+Two things assume the default service names above stay as-is:
+- `CORS_ALLOWED_ORIGINS` on the backend and `VITE_API_BASE_URL` on the frontend
+  are hardcoded to `https://derma-ai-backend.onrender.com` /
+  `https://derma-ai-frontend.onrender.com`. If Render assigns different
+  hostnames (e.g. the names are taken), update both env vars in the dashboard
+  to match.
+- `VITE_COMING_SOON_MODE` defaults to `true` in production too. Since Vite env
+  vars are baked in at build time, flipping it means changing the env var in
+  the Render dashboard and letting it redeploy — not just a config reload.
+
+Free-tier note: the backend Web Service spins down after 15 minutes idle and
+cold-starts (a few seconds) on the next request; the Static Site does not.

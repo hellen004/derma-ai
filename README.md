@@ -17,14 +17,19 @@ security middleware skeleton (auth verification, CORS allowlist, rate limiter,
 centralized error handling), and a running health-check endpoint.
 
 Phase 4 (auth UI) complete: sign up, sign in, and forgot-password pages backed
-directly by Firebase Auth, a friendly error-message mapper, shared form
-primitives, and the sage/dusty-rose/warm-bone visual identity (Fraunces +
-Inter, droplet motif). Route guards redirect signed-out users to `/login` and
-signed-in users away from the auth pages.
+directly by Firebase Auth (including Google sign-in), a friendly error-message
+mapper, shared form primitives, and the sage/dusty-rose/warm-bone visual
+identity (Fraunces + Inter, droplet motif). Route guards redirect signed-out
+users to `/login` and signed-in users away from the auth pages.
 
-Not yet implemented: models, API routes/controllers, AI service, chat UI,
-waitlist, Coming Soon system, tests. These land in the phases that follow, per
-the build plan.
+Phase 5 (Coming Soon / waitlist) complete: `POST /api/waitlist` stores emails
+in MongoDB (rate-limited, validated, upsert so the response can't be used to
+probe existing signups). On the frontend, `VITE_COMING_SOON_MODE` (default
+`true`) gates every route — including `/login` and `/signup` — behind a
+waitlist page; set it to `false` in `frontend/.env` to open up the real app.
+
+Not yet implemented: user profile model/routes, AI service, chat UI, tests.
+These land in the phases that follow, per the build plan.
 
 ## Local setup
 

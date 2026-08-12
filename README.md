@@ -72,12 +72,18 @@ Render will prompt for every secret marked `sync: false` in `render.yaml`
 — paste `FIREBASE_PRIVATE_KEY` with its `\n` sequences literal, same as local
 `.env`.
 
-Two things assume the default service names above stay as-is:
+Current live URLs (backend's name collided with an existing Render service,
+so it got a suffix — frontend's didn't):
+- Backend: `https://derma-ai-backend-mp2e.onrender.com`
+- Frontend: `https://derma-ai-frontend.onrender.com`
+
+Two things assume the service names/URLs above stay as-is:
 - `CORS_ALLOWED_ORIGINS` on the backend and `VITE_API_BASE_URL` on the frontend
-  are hardcoded to `https://derma-ai-backend.onrender.com` /
-  `https://derma-ai-frontend.onrender.com`. If Render assigns different
-  hostnames (e.g. the names are taken), update both env vars in the dashboard
-  to match.
+  reference each other's URL directly. If either service is ever recreated
+  from scratch and Render assigns a different hostname, check the dashboard
+  and update both `render.yaml` and the live env var to match — don't assume
+  the plain `derma-ai-backend.onrender.com` / `derma-ai-frontend.onrender.com`
+  form, since a name collision (as happened here) silently changes it.
 - `VITE_COMING_SOON_MODE` defaults to `true` in production too. Since Vite env
   vars are baked in at build time, flipping it means changing the env var in
   the Render dashboard and letting it redeploy — not just a config reload.

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Droplet from '../components/ui/Droplet';
 import Logo from '../components/brand/Logo';
 import TextField from '../components/ui/TextField';
@@ -74,6 +75,12 @@ export default function ComingSoonPage() {
             </form>
           )}
         </div>
+
+        <p className="mt-6 text-sm text-sage-500">
+          <Link to="/about" className="font-medium text-rose-500 hover:text-rose-600">
+            Learn more about Derma AI
+          </Link>
+        </p>
       </div>
     </div>
   );

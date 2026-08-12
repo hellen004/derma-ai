@@ -40,8 +40,12 @@ services:
         source: /*
         destination: /index.html
     envVars:
+      # "derma-ai-backend.onrender.com" was already taken globally, so Render
+      # assigned "derma-ai-backend-mp2e.onrender.com" instead. If this service
+      # is ever recreated from scratch, check the assigned hostname in the
+      # Render dashboard and update this value to match.
       - key: VITE_API_BASE_URL
-        value: https://derma-ai-backend.onrender.com
+        value: https://derma-ai-backend-mp2e.onrender.com
       - key: VITE_COMING_SOON_MODE
         value: "true"
       - key: VITE_FIREBASE_API_KEY
